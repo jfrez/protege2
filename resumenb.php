@@ -358,7 +358,9 @@ function enlaceEdicion($dimension) {
                     <?php
                     $niveles_riesgo = [
                         'bajo' => 'Riesgo Bajo',
+                        'medio_bajo' => 'Riesgo Medio Bajo',
                         'medio' => 'Riesgo Medio',
+                        'medio_alto' => 'Riesgo Medio Alto',
                         'alto' => 'Riesgo Alto'
                     ];
                     ?>
