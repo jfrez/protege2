@@ -37,7 +37,6 @@ if (isset($_SESSION['userid']) && !empty($_SESSION['must_change_password'])
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-$serverName = getenv('DB_HOST') ?: 'db';
 $dbName = getenv('DB_NAME') ?: 'protege';
 $connectionOptions = [
     "Uid" => getenv('DB_USER') ?: 'sa',
@@ -47,8 +46,23 @@ $connectionOptions = [
     "TrustServerCertificate" => 1
 ];
 
-// Connect to the server without specifying a database so we can create it if needed
-$conn = sqlsrv_connect($serverName, $connectionOptions);
+// Try DB_HOST first; if it fails, fallback to 'db' immediately (no retries, no pauses)
+$primaryServer = getenv('DB_HOST') ?: null;
+$fallbackServer = 'db';
+$serverName = $fallbackServer;
+$conn = false;
+
+if ($primaryServer !== null && $primaryServer !== $fallbackServer) {
+    $conn = sqlsrv_connect($primaryServer, $connectionOptions);
+    if ($conn !== false) {
+        $serverName = $primaryServer;
+    }
+}
+
+if ($conn === false) {
+    $conn = sqlsrv_connect($fallbackServer, $connectionOptions);
+}
+
 if ($conn === false) {
     die(print_r(sqlsrv_errors(), true));
 }
