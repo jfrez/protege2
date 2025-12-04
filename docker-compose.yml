@@ -12,13 +12,10 @@ services:
       - ./db-init:/docker-entrypoint-initdb.d
     entrypoint: ["/bin/bash", "/docker-entrypoint-initdb.d/entrypoint.sh"]
 
-
   web:
-    build: .
+    image: jfrez/protege:1.0.2
     ports:
       - "8080:80"
-    volumes:
-      - .:/var/www/html
     depends_on:
       - db
     environment:
@@ -26,4 +23,3 @@ services:
       DB_USER: sa
       DB_PASSWORD: YourStrong@Passw0rd
       DB_NAME: protege
-

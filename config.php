@@ -48,15 +48,7 @@ $connectionOptions = [
 ];
 
 // Connect to the server without specifying a database so we can create it if needed
-$maxRetries = 5;
-$conn = false;
-for ($attempt = 0; $attempt < $maxRetries; $attempt++) {
-    $conn = sqlsrv_connect($serverName, $connectionOptions);
-    if ($conn !== false) {
-        break;
-    }
-    sleep(2);
-}
+$conn = sqlsrv_connect($serverName, $connectionOptions);
 if ($conn === false) {
     die(print_r(sqlsrv_errors(), true));
 }
@@ -65,16 +57,9 @@ if ($conn === false) {
 sqlsrv_query($conn, "IF DB_ID(N'$dbName') IS NULL EXEC('CREATE DATABASE [$dbName]');");
 sqlsrv_close($conn);
 
-// Reconnect targeting the desired database
+// Reconnect targeting the desired database (single attempt, no retry loop)
 $connectionOptions['Database'] = $dbName;
-$conn = false;
-for ($attempt = 0; $attempt < $maxRetries; $attempt++) {
-    $conn = sqlsrv_connect($serverName, $connectionOptions);
-    if ($conn !== false) {
-        break;
-    }
-    sleep(2);
-}
+$conn = sqlsrv_connect($serverName, $connectionOptions);
 if ($conn === false) {
     die(print_r(sqlsrv_errors(), true));
 }

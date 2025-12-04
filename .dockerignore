@@ -1,0 +1,16 @@
+.git
+node_modules
+vendor
+db-init
+*.log
+Dockerfile*
+docker-compose.yml
+run_tests.sh
+*.md
+__pycache__/
+*.py[cod]
+*.pkl
+images/
+*.png
+*.webp
+
