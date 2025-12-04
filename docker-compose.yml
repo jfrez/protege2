@@ -13,7 +13,7 @@ services:
     entrypoint: ["/bin/bash", "/docker-entrypoint-initdb.d/entrypoint.sh"]
 
   web:
-    image: jfrez/protege:1.0.2
+    image: jfrez/protege:1.0.3
     ports:
       - "8080:80"
     depends_on:

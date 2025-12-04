@@ -4,7 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 if (!defined('APP_VERSION')) {
-    define('APP_VERSION', '1.0.2');
+    define('APP_VERSION', '1.0.3');
 }
 
 // CSRF token handling
